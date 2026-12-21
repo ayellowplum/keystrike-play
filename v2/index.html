@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- KEYSTRIKE © 2026. All rights reserved on original material. See /LICENSE (project root) and third-party credits. -->
+<meta charset="utf-8">
+<title>KEYSTRIKE — Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(location.search!=="?demo")history.replaceState(null,"",location.pathname+"?demo");</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #141210; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; transform-origin: 50% 14%; will-change: transform, filter; }
+  /* the filter's fixed parts: dark corners, and bars that close in on big moments */
+  #vig { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 55%, rgba(10,8,6,0) 58%, rgba(10,8,6,0.8) 100%); opacity: 0; will-change: opacity; }
+  .bar { position: fixed; left: 0; right: 0; height: 9vh; background: #141210; pointer-events: none; will-change: transform; }
+  #barT { top: 0; transform: translateY(-100%); } #barB { bottom: 0; transform: translateY(100%); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas><canvas id="hud" style="position:fixed;left:0;top:0;pointer-events:none;transform-origin:50% 50%"></canvas>
+<div id="vig"></div><div class="bar" id="barT"></div><div class="bar" id="barB"></div>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

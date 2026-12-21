@@ -1,0 +1,2 @@
+/*! KEYSTRIKE (c) 2026. Proprietary original material. See ../../LICENSE and ../THIRD_PARTY_LICENCES.txt. */
+function o(n){const d=n.getContext("2d"),t={c:d,W:0,H:0,dpr:1,cap:2};return t.fit=()=>{const e=Math.min(window.devicePixelRatio||1,t.cap),i=innerWidth,r=innerHeight;(i!==t.W||r!==t.H||e!==t.dpr)&&(t.W=i,t.H=r,t.dpr=e,n.width=Math.round(i*e),n.height=Math.round(r*e)),d.setTransform(e,0,0,e,0,0)},t}export{o as makeScreen};

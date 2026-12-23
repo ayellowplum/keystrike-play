@@ -1,1 +1,32 @@
-[]
+[
+ {
+  "id": "pixelland",
+  "title": "PIXELLAND",
+  "artist": "KEVIN MACLEOD",
+  "bpm": 115.0,
+  "dur": 233.8,
+  "band": "community/pixelland.mp3",
+  "chart": "community/pixelland.json",
+  "preview": "community/pixelland.preview.ogg"
+ },
+ {
+  "id": "hyperfun",
+  "title": "HYPERFUN",
+  "artist": "KEVIN MACLEOD",
+  "bpm": 100.0,
+  "dur": 233.33,
+  "band": "community/hyperfun.mp3",
+  "chart": "community/hyperfun.json",
+  "preview": "community/hyperfun.preview.ogg"
+ },
+ {
+  "id": "oweyoumoney",
+  "title": "OWE YOU MONEY",
+  "artist": "HALFBEAT",
+  "bpm": 122,
+  "dur": 130,
+  "band": "community/oweyoumoney.mp3",
+  "chart": "community/oweyoumoney.json",
+  "preview": "community/oweyoumoney.preview.ogg"
+ }
+]

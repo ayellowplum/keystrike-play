@@ -1,2 +1,2 @@
-/*! KEYSTRIKE (c) 2026. Proprietary original material. See ../../LICENSE and ../THIRD_PARTY_LICENCES.txt. */
+/*! KEYSTRIKE (c) 2026. All rights reserved on original material. See LICENSE at the site root and v2/THIRD_PARTY_LICENCES.txt. */
 const a=.375;let n=null,l=null;function s(r){return n?Promise.resolve(n):r?l||(l=fetch(new URL("../sfx/splash.mp3",import.meta.url)).then(e=>e.arrayBuffer()).then(e=>r.decodeAudioData(e)).then(e=>n=e)):Promise.resolve(null)}function f(r,e,o){if(!n)return null;const t=r.createGain(),u=r.createBufferSource();return t.gain.value=1.6,u.buffer=n,u.connect(t).connect(e),u.start(o),t.src=u,t}export{a as SPLASH_BEAT,s as loadSplash,f as playSplash};

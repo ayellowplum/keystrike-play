@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- Keystrike app icon. Rendered to PNG by art/icon/render.sh (headless Chrome).
+     No backing tile: the burst and the key are the icon, on a transparent canvas.
+     ?mode=full : art fills the 1024 canvas (Windows / Steam / Linux)
+     ?mode=mac  : art inside Apple's 824 px grid with a soft drop shadow -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Bowlby; src: url('../../fonts/BowlbyOne-Regular.ttf'); }
+html, body { margin: 0; background: transparent; }
+svg { display: block; }
+</style></head>
+<body>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- line boil: a slight hand wobble on every edge -->
+    <filter id="boil" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- print grain, only where there is ink or paint (the canvas stays clear) -->
+    <filter id="grain" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0" result="ga"/>
+      <feComposite in="ga" in2="SourceAlpha" operator="in" result="gi"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge>
+    </filter>
+    <filter id="drop" color-interpolation-filters="sRGB" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <g id="root"><g filter="url(#grain)"><g transform="translate(512 512) scale(1.06) translate(-512 -540)">
+
+    <!-- the strike: a red comic burst behind the key, ragged like a torn print -->
+    <g filter="url(#boil)" transform="translate(0 40)">
+      <polygon fill="#ff4a1c" stroke="#141210" stroke-width="18" stroke-linejoin="round" points="
+        512,118 566,272 690,156 664,318 846,262 742,400 930,430 760,508 902,612 724,610 796,786 642,688 616,880 534,716 444,900 418,712 270,822 330,640 120,664 282,540 92,440 290,420 176,262 360,318 330,146 448,284"/>
+      <polygon fill="#ff8a63" points="
+        512,250 548,340 628,282 612,372 722,350 650,428 770,454 660,500 744,566 640,566 676,664 590,606 572,712 520,620 468,716 452,610 366,672 400,566 290,578 380,504 262,452 380,430 314,350 412,372 400,280 470,338"/>
+    </g>
+
+    <!-- the key, squashed on impact and tilted like it landed hard -->
+    <g transform="translate(512 600) rotate(-9) scale(0.86) translate(-512 -540)" filter="url(#boil)">
+      <!-- speed lines it fell along -->
+      <g stroke="#141210" stroke-width="12" stroke-linejoin="round" fill="#efe8d8">
+        <path d="M 330 230 L 312 90 L 342 90 L 356 230 Z"/>
+        <path d="M 494 220 L 482 20 L 520 20 L 528 220 Z"/>
+        <path d="M 664 230 L 672 60 L 704 60 L 692 230 Z"/>
+      </g>
+      <!-- contact shadow -->
+      <ellipse cx="512" cy="770" rx="330" ry="36" fill="#000" opacity="0.55"/>
+      <!-- the cap's body: one inked silhouette, then its three visible walls -->
+      <path d="M 300 288 L 724 288 L 800 352 L 822 744 L 202 744 L 224 352 Z" fill="#7a5803" stroke="#141210" stroke-width="20" stroke-linejoin="round"/>
+      <path d="M 300 296 L 300 584 L 210 738 L 230 356 Z" fill="#b98605"/>
+      <path d="M 724 296 L 794 356 L 814 738 L 724 584 Z" fill="#6e4d05"/>
+      <path d="M 300 584 L 724 584 L 814 738 L 210 738 Z" fill="#c99408"/>
+      <g stroke="#141210" stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M 300 584 L 210 738"/><path d="M 724 584 L 814 738"/>
+      </g>
+      <path d="M 320 600 L 704 600" stroke="#ffe47a" stroke-width="10" stroke-linecap="round"/>
+      <!-- top face -->
+      <rect x="282" y="280" width="460" height="320" rx="64" fill="#ffd629" stroke="#141210" stroke-width="18"/>
+      <path d="M 346 312 L 680 312" stroke="#ffe47a" stroke-width="20" stroke-linecap="round"/>
+      <path d="M 316 342 Q 312 450 324 548" stroke="#ffe47a" stroke-width="13" stroke-linecap="round" fill="none" opacity="0.8"/>
+      <g stroke="#b98605" stroke-width="9" stroke-linecap="round" opacity="0.75">
+        <path d="M 660 572 L 712 520"/><path d="M 624 578 L 710 492"/><path d="M 690 578 L 718 550"/>
+      </g>
+      <text x="512" y="534" text-anchor="middle" font-family="Bowlby" font-size="236" fill="#141210">K</text>
+    </g>
+
+    <!-- paper scraps knocked loose by the hit -->
+    <g filter="url(#boil)" stroke="#141210" stroke-width="10" stroke-linejoin="round">
+      <path d="M 120 690 L 188 660 L 180 728 Z" fill="#efe8d8"/>
+      <path d="M 870 640 L 924 682 L 856 702 Z" fill="#efe8d8"/>
+      <path d="M 822 830 L 872 818 L 852 868 Z" fill="#ffd629"/>
+    </g>
+  </g></g></g>
+</svg>
+<script>
+const mode = new URLSearchParams(location.search).get('mode') || 'full';
+if (mode === 'mac') {
+  const root = document.getElementById('root');
+  root.setAttribute('transform', 'translate(100 100) scale(0.8047)');
+  root.setAttribute('filter', 'url(#drop)');
+}
+</script>
+</body></html>

@@ -7,5 +7,5 @@
 ## Announcer voice
 
 Voiceover Pack by Kenney (kenney.nl), male voice by Jeffrey M. Smith, Creative Commons Zero (CC0). Edited.
-- **Owe You Money** (`../community/oweyoumoney.mp3`): halfbeat. Original, made for Keystrike on 2026-12-23 (`trailer/capture/song_full.py`), played on CC0 recordings from sfzinstruments. No credit needed.
-- **WARM UP** (`songs/warmup.mp3`, `songs/warmup.lessons.mp3`): KEYSTRIKE. Original, made for How to Play on 2026-12-23 (`v2/tools/warmup_song.py`), played on CC0 recordings from sfzinstruments. No credit needed.
+- **Owe You Money** (`../community/oweyoumoney.mp3`): halfbeat. Original, made for Keystrike on 2026-12-23, played on CC0 recordings from sfzinstruments. No credit needed.
+- **WARM UP** (`songs/warmup.mp3`, `songs/warmup.lessons.mp3`): KEYSTRIKE. Original, made for How to Play on 2026-12-23, played on CC0 recordings from sfzinstruments. No credit needed.

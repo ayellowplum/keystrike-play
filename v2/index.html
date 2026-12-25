@@ -5,7 +5,7 @@
 <title>Keystrike</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A rhythm game you play by typing. Hit every letter on the beat.">
-<meta property="og:title" content="Keystrike"><meta property="og:description" content="A rhythm game you play by typing. Hit every letter on the beat."><meta property="og:type" content="website">
+<meta property="og:title" content="Keystrike: type words on the beat"><meta property="og:description" content="A free rhythm game you play by typing. Runs in your browser."><meta property="og:type" content="website"><meta property="og:url" content="https://ayellowplum.github.io/keystrike-play/"><meta property="og:image" content="https://ayellowplum.github.io/keystrike-play/v2/art/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="art/icon/full_32.png"><link rel="icon" type="image/png" sizes="256x256" href="art/icon/full_256.png"><link rel="apple-touch-icon" href="art/icon/full_256.png">
 <style>
   html, body { margin: 0; height: 100%; background: #141210; overflow: hidden; }
@@ -18,16 +18,33 @@
   @font-face { font-family: 'KS Head'; src: url(fonts/BowlbyOne-Regular.ttf); }
   #nokeys { display: none; }
   @media (hover: none) and (pointer: coarse) { #nokeys { display: flex; } }
-  #nokeys { position: fixed; inset: 0; z-index: 9; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; background: #141210; color: #efe8d8; font: 26px/1.25 'KS Head', sans-serif; text-align: center; }
-  #nokeys img { width: min(56vw, 34vh, 256px); }
+  #nokeys { position: fixed; inset: 0; z-index: 9; flex-direction: column; align-items: center; justify-content: center; gap: clamp(14px, 3vh, 26px); padding: 20px; background: #141210; color: #efe8d8; font: clamp(20px, 6.4vw, 30px)/1.2 'KS Head', sans-serif; text-align: center; overflow: auto; }
+  #nokeys video { width: min(100%, 62vh); aspect-ratio: 64 / 45; object-fit: cover; box-sizing: border-box; border: 4px solid #efe8d8; border-radius: 12px; background: #1c4a52 url(art/share.jpg) center / cover; }
+  #nokeys a, #nokeys button { display: block; box-sizing: border-box; width: min(100%, 360px); min-height: 56px; margin: 0; padding: 14px 16px; border: 4px solid #0b0a09; border-radius: 12px; background: #efe8d8; color: #141210; font: 18px/1.2 'KS Head', sans-serif; text-decoration: none; box-shadow: 0 5px 0 #0b0a09, 0 0 0 2px #3a352f; }
+  #nokeys a { background: #ffd629; } #nokeys a:active, #nokeys button:active { transform: translateY(4px); box-shadow: 0 1px 0 #0b0a09, 0 0 0 2px #3a352f; }
+  #nokeys a[hidden] { display: none; }
+  @media (hover: none) and (pointer: coarse) and (max-height: 480px) {   /* held sideways: the clip on the left, the words and keys on the right */
+    #nokeys { display: grid; grid-template-columns: auto auto; align-content: center; justify-content: center; gap: 14px 28px; } #nokeys video { grid-row: 1 / 4; align-self: center; width: min(46vw, 108vh); } #nokeys > div { font-size: clamp(15px, 3vw, 24px); } #nokeys a, #nokeys button { width: 100%; font-size: clamp(13px, 2.1vw, 18px); }
+  }
   #nokeys[hidden] { display: none; }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas><canvas id="hud" style="position:fixed;left:0;top:0;pointer-events:none;transform-origin:50% 50%"></canvas>
 <div id="vig"></div><div class="bar" id="barT"></div><div class="bar" id="barB"></div>
-<div id="nokeys"><img src="art/icon/full_256.png" alt="Keystrike"><div>YOU NEED A KEYBOARD<br>TO PLAY THIS ONE</div></div>
+<div id="nokeys"><video muted loop playsinline preload="none" aria-label="A song being played in Keystrike"></video><div>YOU NEED A KEYBOARD<br>TO PLAY THIS ONE</div><button id="nkSend">SEND THE LINK TO YOURSELF</button><a id="nkFollow" hidden target="_blank" rel="noopener">FOLLOW ON KICKSTARTER</a></div>
 <script>addEventListener('keydown', () => { document.getElementById('nokeys').hidden = true; }, { once: true, capture: true });</script>
+<script type="module">
+// the phone page: the clip loads only where the page shows; the Kickstarter key is the demo's (links.js, edition.js)
+import { KICKSTARTER_URL } from './src/links.js'; import { EDITION } from './src/edition.js';
+const box = document.getElementById('nokeys');
+if (getComputedStyle(box).display !== 'none') {
+  const v = box.querySelector('video'), f = document.getElementById('nkFollow'), b = document.getElementById('nkSend'), url = location.origin + location.pathname.replace(/v2\/(index\.html)?$/, '');
+  v.src = 'art/phone.mp4'; v.play().catch(() => {});
+  if (EDITION === 'demo' && KICKSTARTER_URL) { f.href = KICKSTARTER_URL; f.hidden = false; }
+  b.onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Keystrike', url }); else { await navigator.clipboard.writeText(url); b.textContent = 'LINK COPIED'; } } catch {} };
+}
+</script>
 <script type="module" src="src/app.js"></script>
 </body>
 </html>

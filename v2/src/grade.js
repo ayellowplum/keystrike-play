@@ -1,0 +1,2 @@
+/*! KEYSTRIKE (c) 2026. All rights reserved on original material. See LICENSE at the site root and v2/THIRD_PARTY_LICENCES.txt. */
+import{isLow as n}from"./settings.js";const o="#040f2a",d=1.1,i=1.08;let e=null;const l=()=>n()?1:d,a=()=>n()?1:i;function c(){e||(e=document.createElement("div"),e.style.cssText=`position:fixed;inset:0;pointer-events:none;z-index:5;mix-blend-mode:screen;background:${o}`,document.body.appendChild(e));const t=n()?"none":"block";e.style.display!==t&&(e.style.display=t)}export{a as gradeCon,l as gradeSat,c as gradeSheet};
